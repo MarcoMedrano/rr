@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>rr-bin</AssemblyName>
+    <RootNamespace>Rr.Cli</RootNamespace>
+    <PublishAot>true</PublishAot>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Rr.Clipboard\Rr.Clipboard.csproj" />
+    <ProjectReference Include="..\Rr.Core\Rr.Core.csproj" />
+    <ProjectReference Include="..\Rr.Config\Rr.Config.csproj" />
+    <ProjectReference Include="..\Rr.Detectors\Rr.Detectors.csproj" />
+    <ProjectReference Include="..\Rr.Protocol\Rr.Protocol.csproj" />
+    <ProjectReference Include="..\Rr.Shell\Rr.Shell.csproj" />
+    <ProjectReference Include="..\Rr.Tui\Rr.Tui.csproj" />
+  </ItemGroup>
+
+</Project>

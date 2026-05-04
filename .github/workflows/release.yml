@@ -1,0 +1,72 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+jobs:
+  build:
+    name: Build ${{ matrix.rid }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest,  rid: linux-x64,   asset: rr-bin,     archive: rr-linux-x64 }
+          - { os: macos-latest,   rid: osx-x64,     asset: rr-bin,     archive: rr-osx-x64 }
+          - { os: macos-latest,   rid: osx-arm64,   asset: rr-bin,     archive: rr-osx-arm64 }
+          - { os: windows-latest, rid: win-x64,     asset: rr-bin.exe, archive: rr-win-x64.exe }
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore
+        run: dotnet restore rr.sln
+
+      - name: Test (host RID only)
+        if: matrix.rid == 'linux-x64' || matrix.rid == 'win-x64' || matrix.rid == 'osx-arm64'
+        run: dotnet test rr.sln -c Release --no-restore
+
+      - name: Publish (AOT)
+        run: dotnet publish src/Rr.Cli -c Release -r ${{ matrix.rid }} --no-restore -o publish/${{ matrix.rid }}
+
+      - name: Stage asset
+        shell: bash
+        run: |
+          mkdir -p release-assets
+          cp "publish/${{ matrix.rid }}/${{ matrix.asset }}" "release-assets/${{ matrix.archive }}"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.archive }}
+          path: release-assets/
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Stage all assets
+        shell: bash
+        run: |
+          mkdir -p release-final
+          find artifacts -type f -exec cp {} release-final/ \;
+          ls -la release-final/
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release-final/*
+          generate_release_notes: true
+          fail_on_unmatched_files: true

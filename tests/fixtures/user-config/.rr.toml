@@ -1,0 +1,11 @@
+# Example user-defined detector. The unit tests hand-build
+# UserDetectorConfig values; this file is documentation showing the
+# TOML shape that would yield an equivalent UserConfigDetector.
+
+[[detector]]
+match    = "*.tf"
+tag      = "tf"
+commands = [
+    "terraform plan",
+    "terraform apply",
+]

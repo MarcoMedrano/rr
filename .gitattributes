@@ -1,0 +1,10 @@
+# Wrapper snippets MUST stay LF on every checkout — they are embedded as resources
+# in Rr.Shell, and CRLF would change the byte content (and break cmd.cmd's `for /f`
+# parser on Windows).
+src/Rr.Shell/Wrappers/** text eol=lf
+
+# Shell scripts and CI configs follow Unix conventions on every platform.
+*.sh text eol=lf
+*.fish text eol=lf
+.github/** text eol=lf
+scripts/** text eol=lf

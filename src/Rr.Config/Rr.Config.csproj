@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="Tomlyn" Version="2.3.2" />
+    <ProjectReference Include="..\Rr.Core\Rr.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Rr.Config.Tests" />
+  </ItemGroup>
+
+</Project>

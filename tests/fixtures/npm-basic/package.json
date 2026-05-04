@@ -1,0 +1,9 @@
+{
+  "name": "npm-basic",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "node server.js",
+    "build": "tsc -p .",
+    "test": "jest"
+  }
+}
